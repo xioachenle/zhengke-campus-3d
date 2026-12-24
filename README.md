@@ -4,6 +4,11 @@
 
 带灭建国逛郑州科技学院二七校区（马寨），在 24 个地点各拍一张合影，集齐校园印章。
 
+- **GitHub 仓库**：<https://github.com/xioachenle/zhengke-campus-3d>
+- **直接下载成品**：[Releases v3.2.0](https://github.com/xioachenle/zhengke-campus-3d/releases/tag/v3.2.0)（Windows 桌面版 EXE 与单文件网页版）
+
+![东一门出生点](qa/v3-spawn.jpg)
+
 - **Windows 版**双击 `desktop/灭建国游郑科-3.2.exe`。程序内置网页、模型、字体和 Three.js，可离线运行，无需启动开发服务器或安装 Blender。运行环境与照片位置见 [Windows 版说明](desktop/README.md)。
 - **网页版**用支持 WebGL 2 的浏览器打开 `index.html`，电脑上可以双击文件离线玩。手机可通过静态网页服务访问同一文件。
 
