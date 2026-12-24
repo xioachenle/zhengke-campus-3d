@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>冬日灭霸 · 3D 手办</title>
+<meta name="theme-color" content="#16253c">
+<style>
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#20344d;color:#fff;font-family:"Segoe UI","Microsoft YaHei",sans-serif;user-select:none}
+main{position:fixed;inset:0;isolation:isolate;--text:#fff;--button:rgba(14,26,44,.66);--border:rgba(230,239,255,.27);--gold:#ffd398;color:var(--text)}
+main.studio{background:radial-gradient(ellipse at 51% 33%,#fffbf7 0%,#f1e8de 60%,#d5c9c0 120%);--text:#29283a;--border:#76635336;--button:#fffaf2b8;--gold:#9d5831}
+#street{position:absolute;inset:-1.8%;width:103.6%;height:103.6%;filter:blur(clamp(3px,.63vh,8px));transition:opacity .4s;pointer-events:none}
+.studio #street{opacity:0}
+#stage{position:absolute;inset:0;display:block;outline:none;width:100%;height:100%;cursor:grab;touch-action:none}
+#stage:active{cursor:grabbing}
+header{position:absolute;left:clamp(19px,3.5vw,68px);right:clamp(19px,3.5vw,68px);top:max(env(safe-area-inset-top),clamp(25px,5vh,60px));display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+h1{margin:.16em 0 0;font-size:clamp(25px,2.45vw,48px);font-weight:750;letter-spacing:.06em;line-height:1.25}
+.emblem{font:600 clamp(10px,.79vw,14px)/1.2 "Segoe UI",sans-serif;letter-spacing:.21em;display:flex;align-items:center;gap:8px;color:var(--gold)}
+svg{display:block;height:21px;width:21px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.75;flex-shrink:0}
+.emblem svg{width:1.62em;height:1.62em}
+button,a{font:600 14px/1 "Segoe UI","Microsoft YaHei",sans-serif;display:inline-flex;gap:8px;align-items:center;justify-content:center;border:none;color:inherit;cursor:pointer;pointer-events:auto;text-decoration:none;white-space:nowrap;background:transparent;transition:background .2s;touch-action:manipulation}
+button{height:42px;min-width:45px;padding:0 16px;border-radius:24px}
+a,nav{border:1px solid var(--border);border-radius:36px;box-shadow:0 5px 22px #05153014;backdrop-filter:blur(20px);background:var(--button)}
+a{height:44px;padding:0 18px}
+a svg{width:18px}
+nav{position:absolute;display:flex;gap:2px;bottom:max(env(safe-area-inset-bottom),4.45vh);left:50%;transform:translateX(-50%);padding:5px;align-items:center}
+button:hover,a:hover{background:#aab8cf47}
+button:focus-visible,a:focus-visible{outline:3px solid #f6b969;outline-offset:3px}
+button:active,a:active{transform:scale(.97)}
+button[aria-pressed=true]{background:#ffdaac;color:#362537}
+.rule{width:1px;height:17px;background:var(--border);margin:0 3px}
+#reset{padding:0}
+#help{position:absolute;bottom:calc(4.45vh + 17px);right:3.5vw;color:var(--text);opacity:.79;font:500 13px/1.4 "Microsoft YaHei",sans-serif;pointer-events:none;letter-spacing:.035em}
+#status{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#243245dd;color:white;padding:10px 16px;border-radius:12px}
+#status:empty{display:none}
+[hidden]{display:none!important}
+@media(max-width:760px){#help{display:none}button{padding:0 11px;font-size:13px}nav{bottom:max(env(safe-area-inset-bottom),3.4vh)}a{height:40px;padding:0 13px;font-size:13px}header{top:max(env(safe-area-inset-top),3.3vh)}}
+@media(max-height:520px) and (orientation:landscape){h1{font-size:22px}.emblem{font-size:9px}nav{bottom:20px;left:auto;right:20px;transform:none;flex-direction:column}nav span,nav i,#help{display:none}button{padding:0}header{top:20px}}
+</style>
+</head>
+<body><main>
+<canvas id="street" aria-hidden="true"></canvas><canvas id="stage" tabindex="0" aria-label="冬日灭霸三维模型，拖动旋转，滚轮或双指缩放，方向键旋转，Home 复位"></canvas>
+<header><div><div class="emblem"><svg viewBox="0 0 24 24"><path d="M12 1v22M2.5 6.5l19 11m0-11-19 11M9 3l3 3 3-3m0 18-3-3-3 3M3 10l3.75-1L6 5m12 14-.75-4L21 14M3 14l3.75 1L6 19M18 5l-.75 4L21 10"/></svg>WINTER EDITION</div><h1>冬日灭霸</h1></div>
+<a id="download" download="Winter-Thanos.glb" aria-label="下载模型 GLB"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>下载 GLB</a></header>
+<nav aria-label="模型控制">
+<button id="spin" aria-label="自动旋转" aria-pressed="false" title="自动旋转"><svg viewBox="0 0 24 24"><path d="M6 8C3 9 1 10.5 1 13c0 3 5 5 11 5s11-2 11-5c0-2.5-2-4-5-5m-9 7 3 3-3 3M12 3v8"/></svg><span>自动旋转</span></button>
+<button id="light" title="切换背景" aria-label="切换背景"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span>摄影棚</span></button>
+<i class="rule"></i>
+<button id="reset" title="重置视角" aria-label="重置视角"><svg viewBox="0 0 24 24"><path d="M4 5v5h5M4 10a8.3 8.3 0 1 1 .2 5"/></svg></button>
+</nav><div id="help">拖动旋转　·　滚轮缩放</div><div id="status" role="status">加载模型中…</div>
+</main><!--SCRIPT--></body></html>

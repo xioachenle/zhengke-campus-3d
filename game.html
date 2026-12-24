@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>灭建国游郑科</title>
+<meta name="description" content="带着灭建国在郑州科技学院二七校区散步，走到地标前，拍一张四季合照。">
+<meta name="theme-color" content="#264054"><meta name="page-type" content="software"><meta name="site-kind" content="gaming">
+<meta property="og:title" content="灭建国游郑科"><meta property="og:description" content="在郑州科技学院二七校区自由漫游，收集四季合照。">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<main><section class="hero" data-enter>
+<canvas id="view" tabindex="-1" aria-label="校园三维场景，使用方向键移动，滑动鼠标转向，按住 Alt 暂停跟随"></canvas>
+<div id="hud" class="wrap">
+<div id="beacons" aria-hidden="true"></div>
+<div id="speech" role="status" hidden><span></span></div>
+<div class="brand">
+<h1>灭建国<span>游郑科</span><svg viewBox="0 0 64 50" aria-hidden="true"><path d="M2 43Q29 44 35 26" stroke-dasharray="4 6" stroke-width="3" stroke="white"/><path d="M13 17L59 2 44 40 33 25 23 31 25 22Z" fill="#ffe78b" stroke-width="3" stroke="#344756"/><path d="M25 22L59 2 33 25 23 31Z" fill="#ffac4a" stroke="#344756"/></svg></h1>
+<button id="foot" class="glass" aria-label="打开打卡相册" data-tip="打卡相册 · B"><i data-icon="album"></i>打卡相册<b id="count">0</b></button>
+</div>
+<div id="nav"><canvas width="628" height="110" id="compass" aria-hidden="true"></canvas>
+<button id="where" class="glass" aria-label="最近打卡点，打开地图"><i data-icon="pin"></i><i data-icon="check"></i><span id="location">东一门</span><b id="nearDistance"></b></button></div>
+<div class="tools">
+<div id="env" class="glass">
+<button id="season" aria-expanded="false" aria-controls="seasons" title="切换季节"></button>
+<button id="day" aria-label="切换昼夜" title="切换昼夜 · N"></button>
+<div id="seasons" hidden></div></div>
+<button id="sound" class="circle" aria-label="开启环境音" data-tip="开启环境音" data-icon="mute"></button>
+<button id="full" class="circle" aria-label="全屏" data-tip="全屏 · F" data-icon="full"></button>
+<button id="help" class="circle" aria-label="玩法与设置" data-tip="玩法与设置" data-icon="gear"></button>
+</div>
+<button id="mini" aria-label="校园地图" data-tip="校园地图 · M"><canvas id="radar" width="360" height="360"></canvas><i data-icon="map"></i></button>
+<div id="keys" class="glass"><span><kbd>W A S D</kbd>移动</span><span><kbd>Shift</kbd>奔跑</span><span><kbd>空格</kbd>跳跃</span><span><i data-icon="mouse"></i>滑动转向</span><span><kbd>Alt</kbd>用光标</span><span><kbd>M</kbd>地图</span></div>
+<div id="actions">
+<div id="aero"><button id="auto" class="glass" aria-label="自动航拍" data-tip="自动航拍 · G"><i data-icon="play"></i>自动航拍</button>
+<button id="bird" class="circle" data-icon="fly" aria-label="自由航拍" data-tip="自由航拍 · V"></button></div>
+<button id="snap"><i data-icon="camera"></i><span>拍照打卡</span><kbd>P</kbd></button></div>
+<div id="stick"><i></i></div><button id="jump" class="circle" aria-label="跳跃" data-icon="jump"></button>
+<button id="leave" class="glass">结束航拍 <i data-icon="x"></i></button><div id="journey"></div><div id="fps" hidden></div>
+<div role="status" id="toast" class="glass"></div>
+</div><div id="flash"></div>
+</section></main>
+<dialog id="map"><header><h2><i data-icon="map"></i> 校园地图</h2><button class="close" aria-label="关闭地图" data-icon="x"></button></header>
+<div id="places"><canvas id="atlas" width="1380" height="920" aria-label="校园示意图"></canvas><div id="spots"></div></div>
+<div class="sub">距离为到打卡点的直线距离。点击地点可直接前往，进入 9 米范围后按 P 拍照。</div></dialog>
+<dialog id="guide"><header><h2>玩法与设置</h2><button class="close" aria-label="关闭设置" data-icon="x"></button></header>
+<div class="sub">从东一门两侧的通道进校，也可以点地图前往。走进打卡区，按下「拍照打卡」，灭建国会转身和地标合影。</div>
+<div id="modes"><button data-quality="auto">自动</button><button data-quality="fast">流畅</button><button data-quality="high">高清</button></div>
+<div class="sub"><strong id="renderinfo"></strong><br><span id="gpu"></span></div>
+<p>移动 / 奔跑 / 跳跃<span>WASD 或方向键 / Shift / 空格</span></p>
+<p>转动 / 拉近拉远<span>滑动鼠标或 Q、E / 滚轮或双指</span></p>
+<p>暂停鼠标转向<span>按住 Alt</span></p>
+<p>让灭建国说下一句<span>步行模式下按 Y</span></p>
+<div class="sub">移动鼠标即可环视。<span id="lockHint" hidden>点击场景可锁定鼠标连续转向，按 Esc 释放。</span>金色相机表示还没拍过，绿色对勾表示已打卡。标记旁的数字是到拍照位置的直线距离。</div>
+<p>地图 / 回东一门<span>M / R</span></p><p>拍照 / 相册<span>P / B</span></p><p>切换季节 / 昼夜<span>T / N</span></p>
+<p>自由航拍 / 自动航拍<span>V / G</span></p>
+<p>全屏 / 隐藏界面 / 帧率<span>F / H / F3</span></p>
+<div class="sub">手机用左下摇杆移动，推到底奔跑，右手滑动转向。空中或打卡区外拍照只保存风景，不计入打卡数。建筑和道路经过简化。</div>
+<div class="options"><button id="pause">暂停环境动画</button><button id="guideFly">自动航拍</button><button id="guideFull">全屏</button></div>
+</dialog>
+<dialog id="album"><header><h2><i data-icon="album"></i> 打卡相册 <small id="total"></small></h2><button class="close" aria-label="关闭相册" data-icon="x"></button></header>
+<div id="albumHint" class="sub"></div><div id="collection"></div></dialog>
+<dialog id="postcard">
+<header><h2 id="photoTitle">打卡成功</h2><button class="close" aria-label="关闭照片" data-icon="x"></button></header>
+<div id="print"><img id="photo" alt="校园合影"><div id="caption"><strong></strong><span></span></div></div>
+<div class="options"><button id="retake"><i data-icon="pose"></i>换个姿势</button><button id="save"><i data-icon="save"></i>保存照片</button><button id="another" class="primary">下一站<i data-icon="go"></i></button></div>
+<p id="history"><button id="older">上一张</button><span></span><button id="newer">下一张</button></p>
+<div id="storage" role="status" class="sub"></div></dialog>
+<div id="load"><div><i data-icon="camera"></i><b>灭建国游郑科</b><span>正在准备校园和相机…</span><progress aria-label="正在加载"></progress></div></div>
+<!--SCRIPT--></body></html>

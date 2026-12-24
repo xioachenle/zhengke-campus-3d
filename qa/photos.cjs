@@ -1,0 +1,60 @@
+const {pathToFileURL}=require('url'),assert=require('node:assert/strict'),fs=require('fs')
+;(async()=>{
+ const b=await require('./browser.cjs')()
+ try{
+ const p=await b.newPage({viewport:{width:1280,height:800}})
+ const errs=[]
+ p.on('pageerror',e=>errs.push(e.message))
+ p.on('console',m=>{if(m.type()==='error')errs.push(m.text().slice(0,350))})
+ await p.goto(pathToFileURL(process.cwd()+'/index.html').href)
+ await p.waitForSelector('#load',{state:'hidden'})
+ await p.keyboard.press('m')
+ const spots=await p.locator('#spots button').count()
+ assert.equal(spots,24)
+ await p.keyboard.press('Escape')
+ for(let i=0;i<spots;i++){
+    await p.keyboard.press('m');await p.locator('#spots button').nth(i).click()
+    await p.waitForTimeout(125)
+    const label=await p.locator('#location').innerText()
+    assert.match(await p.locator('#count').innerText(),new RegExp('^'+i+'\\s*/'))
+    await p.keyboard.press('p')
+    await p.waitForSelector('#postcard[open]')
+    await p.locator('#photo').evaluate(el=>el.decode())
+    assert.equal(await p.locator('#caption strong').innerText(),label)
+    const shot=await p.locator('#photo').evaluate(img=>{
+       const c=document.createElement('canvas');c.width=640;c.height=400
+       c.getContext('2d').drawImage(img,0,0,640,400)
+       return c.toDataURL('image/jpeg',.93).split(',')[1]
+    })
+    fs.writeFileSync('qa/checkin-'+i+'.jpg',Buffer.from(shot,'base64'))
+    console.log(i,label,await p.locator('#storage').innerText())
+    if(i===0){
+      const first=await p.locator('#photo').getAttribute('src')
+      await p.click('#retake')
+      await p.waitForSelector('#postcard[open]')
+      const second=await p.locator('#photo').getAttribute('src')
+      assert(first!==second)
+      const [file]=await Promise.all([p.waitForEvent('download'),p.click('#save')])
+      const png=fs.readFileSync(await file.path())
+      assert.equal(png.readUInt32BE(16),1600)
+      assert.equal(png.readUInt32BE(20),1000)
+    }
+    await p.keyboard.press('Escape')
+    const before=await p.locator('#radar').evaluate(el=>el.toDataURL())
+    await p.keyboard.down('w');await p.waitForTimeout(260);await p.keyboard.up('w');await p.waitForTimeout(150)
+    if(await p.locator('#radar').evaluate(el=>el.toDataURL())===before)errs.push('Cannot walk from '+i)
+ }
+ await p.reload();await p.waitForSelector('#load',{state:'hidden'})
+ assert.match(await p.locator('#count').innerText(),/24\s*\/\s*24/)
+ await p.click('#foot')
+ assert.equal(await p.locator('#collection img').count(),24)
+ await p.locator('#collection button').first().click()
+ await p.waitForSelector('#postcard[open] #save:enabled')
+ assert.match(await p.locator('#history').innerText(),/1\s*\/\s*2/)
+ await p.click('#newer')
+ await p.waitForSelector('#postcard[open] #save:enabled')
+ assert.match(await p.locator('#history').innerText(),/2\s*\/\s*2/)
+ console.log('24 landmarks, movement, pose, PNG, persistence and history:',errs)
+ assert.deepEqual(errs,[])
+ } finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

@@ -1,0 +1,50 @@
+const {pathToFileURL}=require('url'),assert=require('node:assert/strict')
+;(async()=>{
+ const browser=await require('./browser.cjs')()
+ try{
+  const p=await browser.newPage({viewport:{width:1360,height:830}})
+  const errors=[]
+  p.on('pageerror',e=>{errors.push(e.message);console.log(e.message)})
+  p.on('console',m=>{if(m.type()==='error'){errors.push(m.text());console.log(m.text().slice(-900))}})
+  await p.goto(pathToFileURL(process.cwd()+'/index.html').href)
+  await p.locator('#load').waitFor({state:'hidden',timeout:24000})
+  await p.keyboard.press('h')
+  const snap=async n=>{await p.waitForTimeout(310);await p.screenshot({path:'qa/garden-'+n+'.jpg',quality:90})}
+  async function go(i){
+   await p.keyboard.press('m')
+   await p.locator('#spots button').nth(i).click()
+   await p.waitForTimeout(190)
+  }
+  const setMode=async m=>{
+   await p.keyboard.press('h')
+   await p.click('#help')
+   await p.click('[data-quality="'+m+'"]')
+   await p.keyboard.press('h')
+   await p.waitForTimeout(2620)
+  }
+  console.log(await p.locator('#gpu').textContent())
+  await snap('east')
+  await go(1);await snap('library')
+  await p.keyboard.press('v')
+  await snap('above')
+  await go(4);await snap('academic')
+  await go(2);await snap('music')
+  await go(6);await snap('sports')
+  await go(17);await snap('arts')
+  await go(23);await snap('canteen')
+  await p.keyboard.press('v')
+  await snap('blocks')
+  await setMode('fast')
+  await snap('fast')
+  await go(0);await snap('eastfast')
+  await p.keyboard.press('n')
+  await snap('night')
+  await p.keyboard.press('n')
+  await p.keyboard.press('h')
+  await p.keyboard.press('p')
+  await p.waitForSelector('#postcard[open]')
+  assert.equal(await p.locator('#photo').evaluate(img=>img.naturalWidth),1600)
+  assert.deepEqual(errors,[])
+  console.log('Campus, two quality modes, night switch and check-in passed')
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

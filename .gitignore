@@ -1,0 +1,48 @@
+# local dependencies, tools and scratch data
+node_modules/
+.venv/
+.py/
+.blender/
+.cache/
+.taste-skill/
+refs/
+.claude/
+__pycache__/
+*.pyc
+*.blend1
+
+# old local archives and intermediate deliverables
+/*.zip
+
+# Windows shell build cache and old builds (the 3.2 release EXE is tracked)
+desktop/sdk/
+desktop/webview.zip
+desktop/test-data/
+desktop/SmokeTest.exe
+desktop/ZITCampus*.exe
+desktop/灭建国游郑科.exe
+desktop/灭建国游郑科-3.0.exe
+desktop/灭建国游郑科-3.1*.exe
+desktop/speech-*.png
+desktop/result.log
+desktop/campus.ico
+
+# figurine export intermediates
+figurine/Winter-Thanos.zip
+figurine/Winter-Thanos.html
+figurine/Winter-Thanos.png
+figurine/Winter-Thanos-Lite.glb
+figurine/build.log
+
+# QA output that is not part of the documentation set
+qa/checkin-*.jpg
+qa/newtour*.jpg
+qa/gate-*.jpg
+qa/near-*.jpg
+qa/clean*.jpg
+qa/bubble-before.jpg
+qa/review.jpg
+qa/smallmap.jpg
+qa/v31-checkins.jpg
+qa/v3-winter-night.png
+qa/*.log

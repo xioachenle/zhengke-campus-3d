@@ -1,0 +1,7 @@
+sdk/
+webview.zip
+test-data/
+*.exe
+preview.png
+result.log
+campus.ico
